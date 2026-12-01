@@ -9,12 +9,13 @@ context:
   version: 2.23.5
 
 package:
-  name: ${{ name|lower }}
+  name: gfal2
   version: ${{ version }}
 
 source:
-  url: https://gitlab.cern.ch/dmc/${{ name }}/-/archive/v${{ version }}/${{ name }}-v${{ version }}.tar.gz
-  sha256: dd477d45dafeb9f8d867cd67be8d41aa4b5e2d325786be0df11d8b2cd2960756
+  # gitlab.cern.ch archive downloads time out from CI runners; use the official GitHub mirror
+  url: https://github.com/cern-fts/${{ name }}/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 473e0711c4985b0e56fd8fac4a0c4b69bd61398949eb3d4dd1014cac6e47758c
   patches:
     - 0001-Drop-CMakeCXX11Support.patch
     - 0002-fix-cmake-minimum-version.patch
@@ -32,7 +33,7 @@ requirements:
     - cmake
     - make
     - doxygen
-    - pkg-config
+    - pkgconf
     - sed
   host:
     - davix
@@ -49,14 +50,37 @@ requirements:
     - srm-ifce
     - gct
     - gtest
-  run:
-    - ${{ pin_compatible('json-c', upper_bound='x.x') }}
   run_exports:
     - ${{ pin_subpackage(name, upper_bound='x.x') }}
+  ignore_run_exports:
+    from_package:
+      # only used for the unit tests, which are not installed
+      - gtest
 
 tests:
   - script:
       - gfal2_version
+  - package_contents:
+      lib:
+        - gfal2
+        - gfal_transfer
+      include:
+        - gfal2/gfal_api.h
+        - gfal2/transfer/gfal_transfer.h
+      bin:
+        - gfal2_version
+      # plugins are only built when their dependency is found, so assert each one
+      files:
+        - lib/pkgconfig/gfal2.pc
+        - lib/pkgconfig/gfal_transfer.pc
+        - etc/gfal2.d/gfal2_core.conf
+        - lib/gfal2-plugins/libgfal_plugin_dcap.so
+        - lib/gfal2-plugins/libgfal_plugin_file.so
+        - lib/gfal2-plugins/libgfal_plugin_gridftp.so
+        - lib/gfal2-plugins/libgfal_plugin_http.so
+        - lib/gfal2-plugins/libgfal_plugin_sftp.so
+        - lib/gfal2-plugins/libgfal_plugin_srm.so
+        - lib/gfal2-plugins/libgfal_plugin_xrootd.so
 
 about:
   license: Apache-2.0
