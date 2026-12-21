@@ -6,23 +6,23 @@ schema_version: 1
 
 context:
   name: gfal2
-  version: 2.23.5
+  version: 2.23.6
 
 package:
   name: gfal2
   version: ${{ version }}
 
 source:
-  # gitlab.cern.ch archive downloads time out from CI runners; use the official GitHub mirror
-  url: https://github.com/cern-fts/${{ name }}/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 473e0711c4985b0e56fd8fac4a0c4b69bd61398949eb3d4dd1014cac6e47758c
+  # the cern-fts/gfal2 GitHub mirror stopped receiving tags after v2.23.5
+  url: https://gitlab.cern.ch/dmc/${{ name }}/-/archive/v${{ version }}/${{ name }}-v${{ version }}.tar.gz
+  sha256: b56a17ba4e9a3663712f9cce7c70886e69dbd249a9680af648f678bc0ccaa939
   patches:
     - 0001-Drop-CMakeCXX11Support.patch
     - 0002-fix-cmake-minimum-version.patch
     - 003-cryptopp.patch
 
 build:
-  number: 3
+  number: 0
   skip: win
 
 requirements:
