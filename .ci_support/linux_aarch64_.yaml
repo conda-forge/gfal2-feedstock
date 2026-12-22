@@ -23,7 +23,7 @@ dcap:
 docker_image:
 - quay.io/condaforge/linux-anvil-aarch64:alma10
 gct:
-- 6.2.1705709074
+- 6.2.1794334659
 glib:
 - '2'
 json_c:
@@ -37,7 +37,7 @@ libxrootd_devel:
 pugixml:
 - '1.15'
 srm_ifce:
-- 1.24.6
+- 1.24.8
 target_platform:
 - linux-aarch64
 zip_keys:
